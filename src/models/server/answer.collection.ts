@@ -42,12 +42,13 @@ export async function createAnswerTable() {
       }),
     ]);
 
-    console.log("Answer table created successfully.");
+    console.log("Answer table created successfully.", answerTable);
     return answerTable;
   } catch (err) {
     if (process.env.NODE_ENV === "development") {
       console.error("Error creating answer table:", err);
     }
     console.log("Error creating answer table:");
+    throw err;
   }
 }

@@ -58,5 +58,6 @@ export const createCommentTable = async () => {
     }
 
     console.log("Error creating comment table:");
+    throw err;
   }
 };
