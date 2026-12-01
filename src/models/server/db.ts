@@ -1,5 +1,5 @@
 import { tablesDb } from "./config";
-import { db } from "../name";
+import { db } from "../constants";
 
 export async function createAppDatabase() {
   try {

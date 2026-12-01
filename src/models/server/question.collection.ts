@@ -1,40 +1,45 @@
-import { db } from "../name";
+import { db, TablesID } from "../constants";
 import { tablesDb } from "./config";
 import { Permission, Role, TablesDBIndexType, OrderBy } from "node-appwrite";
 
-export default async function CreateQuestionTable() {
+const permission = [
+  Permission.read(Role.any()),
+  Permission.create(Role.users()),
+];
+
+export default async function createQuestionTable() {
   const table = await tablesDb.createTable({
     databaseId: db,
-    tableId: "questionTable",
-    name: "questionTable",
-    permissions: [Permission.read(Role.any()), Permission.create(Role.users())],
+    tableId: "TablesID.Questions",
+    name: "TablesID.Questions",
+    permissions: permission,
   });
 
   await Promise.all([
     tablesDb.createVarcharColumn({
       databaseId: db,
-      tableId: "questionTable",
+      tableId: TablesID.Questions,
       key: "title",
       size: 255,
       required: true,
     }),
     tablesDb.createLongtextColumn({
       databaseId: db,
-      tableId: "questionTable",
+      tableId: "TablesID.Questions",
       key: "content",
 
       required: true,
     }),
     tablesDb.createVarcharColumn({
       databaseId: db,
-      tableId: "questionTable",
+      tableId: "TablesID.Questions",
       key: "authorId",
       size: 50,
       required: true,
     }),
     tablesDb.createVarcharColumn({
       databaseId: db,
-      tableId: "questionTable",
+      tableId: "TablesID.Questions",
       key: "tags",
       size: 255,
       array: true,
@@ -43,7 +48,7 @@ export default async function CreateQuestionTable() {
     }),
     tablesDb.createVarcharColumn({
       databaseId: db,
-      tableId: "questionTable",
+      tableId: "TablesID.Questions",
       key: "attachments",
       size: 255,
       required: false,
@@ -56,7 +61,7 @@ export default async function CreateQuestionTable() {
   await Promise.all([
     await tablesDb.createIndex({
       databaseId: db,
-      tableId: "questionTable",
+      tableId: "TablesID.Questions",
       key: "title_index",
       type: TablesDBIndexType.Fulltext,
       columns: ["title"],
@@ -65,7 +70,7 @@ export default async function CreateQuestionTable() {
 
     await tablesDb.createIndex({
       databaseId: db,
-      tableId: "questionTable",
+      tableId: "TablesID.Questions",
       key: "content_index",
       type: TablesDBIndexType.Fulltext,
       columns: ["content"],
