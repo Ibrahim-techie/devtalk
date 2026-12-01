@@ -9,7 +9,9 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "appwrite": "^29.5.0",
     "next": "16.4.6",
+    "node-appwrite": "^32.5.0",
     "react": "19.3.0",
     "react-dom": "19.3.0"
   },
