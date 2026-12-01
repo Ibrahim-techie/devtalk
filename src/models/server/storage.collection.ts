@@ -7,7 +7,7 @@ const permissions = [
   Permission.create(Role.users()),
 ];
 
-export const createOrGetQuestionAttachmentStorage = async () => {
+export default async function createOrGetQuestionAttachmentStorage() {
   try {
     const bucket = await storage.getBucket({
       bucketId: StorageID.QuestionAttachments,

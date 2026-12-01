@@ -6,7 +6,7 @@ const permission = [
   Permission.read(Role.any()),
   Permission.create(Role.users()),
 ];
-export const createCommentTable = async () => {
+export default async function createCommentTable() {
   try {
     const commentTable = await tablesDb.createTable({
       databaseId: db,
