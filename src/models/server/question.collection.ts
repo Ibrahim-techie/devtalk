@@ -60,7 +60,7 @@ export default async function createQuestionTable() {
     //create index
 
     await Promise.all([
-      await tablesDb.createIndex({
+       tablesDb.createIndex({
         databaseId: db,
         tableId: "TablesID.Questions",
         key: "title_index",
@@ -69,7 +69,7 @@ export default async function createQuestionTable() {
         orders: [OrderBy.Asc],
       }),
 
-      await tablesDb.createIndex({
+      tablesDb.createIndex({
         databaseId: db,
         tableId: "TablesID.Questions",
         key: "content_index",

@@ -17,7 +17,7 @@ export default async function createVoteTable() {
 
     //create columns
     await Promise.all([
-      await tablesDb.createEnumColumn({
+       tablesDb.createEnumColumn({
         databaseId: db,
         tableId: TablesID.Votes,
         key: "type",
@@ -25,7 +25,7 @@ export default async function createVoteTable() {
         elements: ["question", "answer"],
       }),
 
-      await tablesDb.createVarcharColumn({
+       tablesDb.createVarcharColumn({
         databaseId: db,
         tableId: TablesID.Votes,
         key: "typeId",
@@ -33,7 +33,7 @@ export default async function createVoteTable() {
         required: true,
       }),
 
-      await tablesDb.createEnumColumn({
+      tablesDb.createEnumColumn({
         databaseId: db,
         tableId: TablesID.Votes,
         key: "voteStatus",
@@ -41,7 +41,7 @@ export default async function createVoteTable() {
         elements: ["upvote", "downvote"],
       }),
 
-      await tablesDb.createVarcharColumn({
+       tablesDb.createVarcharColumn({
         databaseId: db,
         tableId: TablesID.Votes,
         key: "voterId",

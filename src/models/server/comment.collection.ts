@@ -17,15 +17,15 @@ export default async function createCommentTable() {
 
     //create columns
 
-    Promise.all([
-      await tablesDb.createLongtextColumn({
+   await Promise.all([
+       tablesDb.createLongtextColumn({
         databaseId: db,
         tableId: TablesID.Comments,
         key: "content",
         required: true,
       }),
 
-      await tablesDb.createEnumColumn({
+      tablesDb.createEnumColumn({
         databaseId: db,
         tableId: TablesID.Comments,
         key: "type",
@@ -33,7 +33,7 @@ export default async function createCommentTable() {
         elements: ["question", "answer"],
       }),
 
-      await tablesDb.createVarcharColumn({
+      tablesDb.createVarcharColumn({
         databaseId: db,
         tableId: TablesID.Comments,
         key: "typeId",
@@ -41,7 +41,7 @@ export default async function createCommentTable() {
         size: 50,
       }),
 
-      await tablesDb.createVarcharColumn({
+     tablesDb.createVarcharColumn({
         databaseId: db,
         tableId: TablesID.Comments,
         key: "authorId",

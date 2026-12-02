@@ -17,15 +17,15 @@ export default async function createAnswerTable() {
 
     //create columns
 
-    Promise.all([
-      await tablesDb.createLongtextColumn({
+   await Promise.all([
+      tablesDb.createLongtextColumn({
         databaseId: db,
         tableId: TablesID.Answers,
         key: "content",
         required: true,
       }),
 
-      await tablesDb.createVarcharColumn({
+     tablesDb.createVarcharColumn({
         databaseId: db,
         tableId: TablesID.Answers,
         key: "authorId",
@@ -33,7 +33,7 @@ export default async function createAnswerTable() {
         required: true,
       }),
 
-      await tablesDb.createVarcharColumn({
+       tablesDb.createVarcharColumn({
         databaseId: db,
         tableId: TablesID.Answers,
         key: "questionId",
