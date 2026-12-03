@@ -11,8 +11,8 @@ export default async function createQuestionTable() {
   try {
     const table = await tablesDb.createTable({
       databaseId: db,
-      tableId: "TablesID.Questions",
-      name: "TablesID.Questions",
+      tableId: TablesID.Questions,
+      name: "Questions",
       permissions: permission,
     });
 
@@ -26,21 +26,21 @@ export default async function createQuestionTable() {
       }),
       tablesDb.createLongtextColumn({
         databaseId: db,
-        tableId: "TablesID.Questions",
+        tableId: TablesID.Questions,
         key: "content",
 
         required: true,
       }),
       tablesDb.createVarcharColumn({
         databaseId: db,
-        tableId: "TablesID.Questions",
+        tableId: TablesID.Questions,
         key: "authorId",
         size: 50,
         required: true,
       }),
       tablesDb.createVarcharColumn({
         databaseId: db,
-        tableId: "TablesID.Questions",
+        tableId: TablesID.Questions,
         key: "tags",
         size: 255,
         array: true,
@@ -49,7 +49,7 @@ export default async function createQuestionTable() {
       }),
       tablesDb.createVarcharColumn({
         databaseId: db,
-        tableId: "TablesID.Questions",
+        tableId: TablesID.Questions,
         key: "attachments",
         size: 255,
         required: false,
@@ -58,26 +58,26 @@ export default async function createQuestionTable() {
     ]);
 
     //create index
+// await new Promise((resolve) => setTimeout(resolve, 5000));
+//     await Promise.all([
+//        tablesDb.createIndex({
+//         databaseId: db,
+//         tableId: TablesID.Questions,
+//         key: "title_index",
+//         type: TablesDBIndexType.Fulltext,
+//         columns: ["title"],
+//         orders: [OrderBy.Asc],
+//       }),
 
-    await Promise.all([
-       tablesDb.createIndex({
-        databaseId: db,
-        tableId: "TablesID.Questions",
-        key: "title_index",
-        type: TablesDBIndexType.Fulltext,
-        columns: ["title"],
-        orders: [OrderBy.Asc],
-      }),
-
-      tablesDb.createIndex({
-        databaseId: db,
-        tableId: "TablesID.Questions",
-        key: "content_index",
-        type: TablesDBIndexType.Fulltext,
-        columns: ["content"],
-        orders: [OrderBy.Asc],
-      }),
-    ]);
+//       tablesDb.createIndex({
+//         databaseId: db,
+//         tableId: TablesID.Questions,
+//         key: "content_index",
+//         type: TablesDBIndexType.Fulltext,
+//         columns: ["content"],
+//         orders: [OrderBy.Asc],
+//       }),
+//     ]);
 
     console.log("Question table created successfully:", table);
     return table;

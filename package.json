@@ -10,10 +10,12 @@
   },
   "dependencies": {
     "appwrite": "^29.5.0",
+    "immer": "^11.2.14",
     "next": "16.4.6",
     "node-appwrite": "^32.5.0",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "zustand": "^5.1.0"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",

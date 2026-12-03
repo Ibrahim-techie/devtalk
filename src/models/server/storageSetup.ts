@@ -16,20 +16,13 @@ export default async function createOrGetQuestionAttachmentStorage() {
     console.log("Question attachment bucket already exists");
 
     return bucket;
-  } catch (err) {
+  } catch {
     try {
       const bucket = await storage.createBucket({
         bucketId: StorageID.QuestionAttachments,
         name: "questionAttachmentStorage",
         permissions,
-        allowedFileExtensions: [
-          "jpeg",
-          "jpg",
-          "png",
-          "gif",
-          "webp",
-          "heic",
-        ],
+        allowedFileExtensions: ["jpeg", "jpg", "png", "gif", "webp", "heic"],
       });
 
       console.log("Question attachment bucket created");
@@ -40,8 +33,7 @@ export default async function createOrGetQuestionAttachmentStorage() {
         console.error("Error creating bucket:", error);
       }
 
-      
       throw error;
     }
   }
-};
+}
