@@ -15,19 +15,27 @@ interface AuthState {
   jwt: string | null;
   user: Models.User<UserPrefs> | null;
   hydrated: boolean;
+
   setHydrated(): void;
+
   verifySession(): Promise<void>;
 
   login(
     email: string,
     password: string,
-  ): Promise<{ success: boolean; error?: AppwriteException | null }>;
+  ): Promise<{
+    success: boolean;
+    error?: AppwriteException | null;
+  }>;
 
   createAccount(
     name: string,
     email: string,
     password: string,
-  ): Promise<{ success: boolean; error?: AppwriteException | null }>;
+  ): Promise<{
+    success: boolean;
+    error?: AppwriteException | null;
+  }>;
 
   logout(): Promise<void>;
 }
