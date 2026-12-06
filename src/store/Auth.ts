@@ -6,7 +6,7 @@ import { AppwriteException, ID, Models } from "appwrite";
 import { account } from "@/models/client/config";
 
 export interface UserPrefs {
-  reputations: number;
+  reputation: number;
   thememode: string;
 }
 
@@ -74,10 +74,10 @@ export const useAuthStore = create<AuthState>()(
             account.createJWT(),
           ]);
 
-          if (user.prefs?.reputations === undefined) {
+          if (user.prefs?.reputation === undefined) {
             user = await account.updatePrefs({
               prefs: {
-                reputations: 0,
+                reputation: 0,
                 thememode: "light",
               },
             });
