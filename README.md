@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DevTalk
 
-## Getting Started
+DevTalk is a developer Q&A community built with Next.js App Router, Appwrite TablesDB, React Hook Form and TinyMCE. Members can post tagged questions with an optional image, answer, comment, vote, and mark a solution as accepted. The public feed supports search, tag filters, vote ordering and unanswered questions. Profiles show contributions and reputation.
 
-First, run the development server:
+## Run locally
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Use Node.js 22.13 or later with npm and an Appwrite project that supports TablesDB transactions.
+
+1. Run `npm ci`.
+2. Create `.env.local` in the project root with the settings below. Existing `.env` settings also work.
+3. Enable email/password authentication in Appwrite. Run `npm run setup:appwrite` once for a new project or an earlier DevTalk schema.
+4. Start DevTalk with `npm run dev` and open [localhost:3000](http://localhost:3000).
+
+```dotenv
+NEXT_PUBLIC_APPWRITE_ENDPOINT=https://<region>.cloud.appwrite.io/v1
+NEXT_PUBLIC_APPWRITE_PROJECT_ID=<project-id>
+APPWRITE_API_KEY=<server-api-key>
+NEXT_PUBLIC_TINYMCE_API_KEY=<tiny-cloud-api-key>
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Add the development and production hostnames to your Tiny Cloud account. The editor uses React Hook Form’s controlled-field API. When the key is omitted or the editor script fails to load, the form offers an HTML text area.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Appwrite setup
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The setup command provisions the `devtalk-db` database, its four tables, their columns and indexes, and the question attachment bucket. It can be run again after an interrupted setup. It keeps existing rows and updates table and bucket permissions. All community data access goes through the Next.js server. Question attachments are publicly readable and limited to JPEG, PNG, GIF and WebP images up to 5 MiB.
 
-## Learn More
+The setup key needs permission to read and manage databases, tables, columns, indexes and buckets. The running server needs row and file access, user lookup, and permission to create account sessions. Keep the server key private. Sessions use an HTTP-only cookie. Use HTTPS for production. [Appwrite API key scopes](https://appwrite.io/docs/advanced/platform/api-keys)
 
-To learn more about Next.js, take a look at the following resources:
+A member earns one reputation point for each answer, plus the net votes on their questions and answers. Deleting an answer or withdrawing a vote updates the totals. Appwrite transactions keep changes to a question and its replies together. [Appwrite transactions](https://appwrite.io/docs/products/databases/tablesdb/transactions)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Production checks
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```sh
+npm run lint
+npm run build
+npm start
+```
 
-## Deploy on Vercel
+Set the public environment variables before building. The production server uses the configured Appwrite project.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Inspiration
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The Q&A workflow draws inspiration from [Hitesh Choudhary’s StackFlow Appwrite project](https://github.com/hiteshchoudhary/stackflow-appwrite). DevTalk uses TablesDB, server-managed sessions, a React Hook Form/TinyMCE editor and its own responsive interface.
