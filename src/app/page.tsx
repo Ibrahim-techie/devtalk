@@ -1,15 +1,6 @@
-import { Button} from "@/components/ui/button";
-import {Label} from "@/components/ui/label";
+import { HomeHero } from "@/components/site/HomeHero";
+import { DiscussionFeed, type FeedParams } from "@/components/site/DiscussionFeed";
 
-const page = () => {
-  return (
-    <div>
-      <Label htmlFor="my-input">My Input</Label>
-      <input id="my-input" />
-      <Button >Click me</Button>
-    </div>
-
-  );
-};
-
-export default page;
+export default async function Home({ searchParams }: { searchParams: Promise<FeedParams> }) {
+  return <div className="frame home-page"><HomeHero/><DiscussionFeed home params={await searchParams}/></div>;
+}
