@@ -39,7 +39,7 @@ const author = varchar("authorId", 50);
 const target = [choice("type", ["question", "answer"]), varchar("typeId", 50)];
 const schema = [
   [TablesID.Questions, "Questions", [varchar("title", 255), content, author, varchar("tags", 255, false, true), varchar("attachments", 255, false), varchar("acceptedAnswerId", 50, false), varchar("activityToken", 50, false)],
-    [["author_lookup", ["authorId"]], ["tags_lookup", ["tags"]]]],
+    [["author_lookup", ["authorId"]]]],
   [TablesID.Answers, "Answers", [content, author, varchar("questionId", 50)], [["author_lookup", ["authorId"]], ["question_lookup", ["questionId"]]]],
   [TablesID.Comments, "Comments", [content, author, ...target], [["target_lookup", ["typeId", "type"]]]],
   [TablesID.Votes, "Votes", [...target, choice("voteStatus", ["upvote", "downvote"]), varchar("voterId", 50)],
