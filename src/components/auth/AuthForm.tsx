@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { ArrowRight, Code2 } from "lucide-react";
@@ -15,6 +16,7 @@ interface Fields {
 
 export function AuthForm({ mode, destination }: { mode: "register" | "login"; destination: string }) {
   const creating = mode === "register";
+  const router = useRouter();
   const [serviceError, setServiceError] = useState("");
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<Fields>();
   const alternate = creating ? "/login" : "/register";
@@ -25,7 +27,10 @@ export function AuthForm({ mode, destination }: { mode: "register" | "login"; de
     try {
       const result = await authenticate(mode, values);
       if (result.error) setServiceError(result.error);
-      else window.location.assign(destination);
+      else {
+        router.replace(destination);
+        router.refresh();
+      }
     } catch {
       setServiceError("The request didn’t complete. Please try again.");
     }
