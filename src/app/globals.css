@@ -64,7 +64,7 @@ a {color:inherit;text-decoration:none}
 .hero-actions {gap:20px;flex-wrap:wrap}
 .browse-link {font-size:13px;font-weight:600;color:#e1e6da}
 .hero-drawing {z-index:-1;position:absolute;inset:0 0 0 45%;display:grid;place-items:center;background-image:radial-gradient(#83987e60 .9px,transparent 1.2px);background-size:12px 12px;mask-image:linear-gradient(90deg,transparent,#000 18%)}
-.discussion-art {width:96%;height:94%;display:block}
+.discussion-art {width:96%;height:94%;display:block;object-fit:contain}
 .discussion-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,29%);gap:26px;margin:36px 0 52px;scroll-margin-top:18px}
 .section-title,.side-title {display:flex;align-items:center;gap:12px}
 .section-title {justify-content:space-between;margin:0 0 18px}
@@ -114,3 +114,13 @@ a {color:inherit;text-decoration:none}
 @media(max-width:850px){.frame{width:calc(100% - 40px)}.header-inner{gap:26px}.primary-nav{gap:16px}.discussion-layout{grid-template-columns:minmax(0,1fr) 230px;gap:16px}.hero-copy{width:63%}.side-card{padding:16px}}
 @media(max-width:680px){.frame{width:calc(100% - 28px)}.header-inner{flex-wrap:wrap;gap:0;min-height:60px;padding-top:12px}.primary-nav{order:3;width:100%;justify-content:space-between;gap:5px}.primary-nav a{padding:12px 0 8px}.wordmark{font-size:25px}.account-nav{gap:10px}.account-link{max-width:82px}.home-page{padding-top:15px}.home-hero{min-height:0;align-items:flex-start}.hero-copy{width:100%;padding:28px 21px}.hero-copy h1{font-size:46px;max-width:74%}.hero-copy p{max-width:66%;font-size:14px}.hero-drawing{inset:10% -9% 23% 58%;opacity:.85}.hero-actions{gap:12px}.browse-link{font-size:12px}.discussion-layout{display:block;margin-top:26px}.side-stack{padding-top:22px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.search-form{margin:14px 14px 0}.feed-controls{padding-inline:12px}.question-card{padding:16px}.browse-page,.directory,.state-page{padding-block:28px}.site-footer{align-items:flex-start}.site-footer nav{flex-wrap:wrap;gap:12px}.site-footer nav a{font-size:12px}}
 @media(max-width:380px){.hero-copy h1{font-size:39px}.hero-copy p{max-width:76%}.view-all{font-size:12px}.section-title h2{font-size:23px}.feed-controls{flex-wrap:wrap}.cta{padding:11px 13px}}
+@media(max-width:680px){
+  .header-inner {display:grid;grid-template-columns:auto minmax(0,1fr)}
+  .account-nav {grid-column:2;grid-row:1;min-width:0;gap:8px}
+  .account-link {min-width:0}
+  .primary-nav {grid-column:1/-1;grid-row:2}
+}
+@media(prefers-reduced-motion:no-preference){
+  .discussion-art {transition:transform .45s ease-out}
+  .home-hero:hover .discussion-art {transform:translateY(-4px)}
+}
