@@ -10,7 +10,15 @@ export function mutation(handler: (request: Request, actorId: string) => Promise
   return async (request: Request) => {
     try {
       const origin = request.headers.get("origin");
-      if (origin && origin !== new URL(request.url).origin) throw new RequestError("Invalid request origin.", 403);
+      if (origin) {
+        const source = URL.canParse(origin) ? new URL(origin) : null;
+        // Next can use an internal hostname for request.url behind a proxy.
+        // The Host header identifies the destination the browser actually requested.
+        const host = request.headers.get("host") ?? new URL(request.url).host;
+        if (!source || !["http:", "https:"].includes(source.protocol) || source.host !== host) {
+          throw new RequestError("Invalid request origin.", 403);
+        }
+      }
       const user = await getCurrentUser();
       if (!user) throw new RequestError("Sign in to continue.", 401);
       return await handler(request, user.id);
