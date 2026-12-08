@@ -1,0 +1,7 @@
+.field { display: grid; gap: .5rem; min-width: 0; }
+.heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.heading label { font-weight: 650; }
+.heading button { font-size: .8rem; color: var(--muted-foreground); text-decoration: underline; cursor: pointer; }
+.field > p { margin: 0; font-size: .85rem; color: var(--muted-foreground); }
+.field textarea { width: 100%; resize: vertical; border: 1px solid var(--line); background: var(--surface); border-radius: .5rem; padding: .8rem; line-height: 1.65; }
+.field > .error { color: var(--destructive, #ad3720); }
