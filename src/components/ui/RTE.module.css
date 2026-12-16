@@ -1,7 +1,56 @@
-.field { display: grid; gap: .5rem; min-width: 0; }
-.heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
-.heading label { font-weight: 650; }
-.heading button { font-size: .8rem; color: var(--muted-foreground); text-decoration: underline; cursor: pointer; }
-.field > p { margin: 0; font-size: .85rem; color: var(--muted-foreground); }
-.field textarea { width: 100%; resize: vertical; border: 1px solid var(--line); background: var(--surface); border-radius: .5rem; padding: .8rem; line-height: 1.65; }
-.field > .error { color: var(--destructive, #ad3720); }
+.field {
+  display: grid;
+  gap: .45rem;
+  min-width: 0;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+}
+
+.heading label { font-size: 1.06rem; font-weight: 675; letter-spacing: -.025em; }
+
+.heading button {
+  flex-shrink: 0;
+  padding: .23rem .5rem;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+  color: var(--muted-foreground);
+  font: .73rem/1.4 var(--mono);
+}
+
+.heading button:hover { color: var(--ink); border-color: var(--muted-foreground); }
+
+.field > p {
+  margin: 0;
+  font-size: .875rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+
+.field textarea,
+.field :global(.tox.tox-tinymce) {
+  margin-top: .3rem;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.field :global(.tox.tox-tinymce) { overflow: hidden; }
+.field :global(.tox.tox-tinymce):focus-within { border-color: var(--brand); }
+.field textarea {
+  display: block;
+  resize: vertical;
+  padding: .85rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: .94rem/1.65 var(--mono);
+}
+
+.field > .error { color: light-dark(#a13225, #ffb29a); }
